@@ -9,138 +9,139 @@ $query = mysqli_query($koneksi, $sql);
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Anggota</title>
 
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #ffffff;
             margin: 30px;
         }
 
         h2 {
             text-align: center;
-            color: #333;
-            margin-bottom: 25px;
+        }
+
+        .tambah {
+            background-color: green;
+            color: white;
+            padding: 8px 12px;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 15px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 14px;
         }
 
         th {
             background-color: #aa6517;
             color: white;
-            padding: 12px 10px;
+            padding: 10px;
         }
 
         td {
-            padding: 12px 10px;
+            padding: 10px;
             text-align: center;
             border-bottom: 1px solid #ddd;
         }
 
-        tr:nth-child(even) {
-            background-color: #f2f6fa;
-        }
-
-        tr:hover {
-            background-color: #e8f1fa;
-        }
-
         .detail {
-            background-color: #1769aa;
-            color: white;
+            color: black;
+            background-color: white;
             padding: 6px 10px;
             text-decoration: none;
+            border: 1px solid #ccc;
             border-radius: 4px;
             font-size: 12px;
         }
 
         .hapus {
-            background-color: #dc3545;
-            color: white;
+            color: black;
+            background-color: white;
             padding: 6px 10px;
-            text-decoration: none;
+            border: 1px solid #ccc;
             border-radius: 4px;
             font-size: 12px;
-        }
-
-        .detail:hover {
-            background-color: #0d4f85;
-        }
-
-        .hapus:hover {
-            background-color: #b02a37;
+            cursor: pointer;
         }
     </style>
 </head>
 
 <body>
 
-    <h2>Data Anggota</h2>
+<h2>Data Anggota</h2>
 
-    <table>
-        <tr>
-            <th>No</th>
-            <th>No Anggota</th>
-            <th>Nama Lengkap</th>
-            <th>Email</th>
-            <th>No HP</th>
-            <th>Jenis Anggota</th>
-            <th>Alamat</th>
-            <th>Aksi</th>
-        </tr>
+<a href="form_anggota.php" class="tambah">
+    + Tambah Anggota
+</a>
 
-        <?php
-        if ($query && mysqli_num_rows($query) > 0) {
-            $no = 1;
+<table>
 
-            while ($data = mysqli_fetch_assoc($query)) {
-        ?>
+<tr>
+    <th>No</th>
+    <th>No Anggota</th>
+    <th>Nama Lengkap</th>
+    <th>Email</th>
+    <th>No HP</th>
+    <th>Jenis Anggota</th>
+    <th>Alamat</th>
+    <th>Aksi</th>
+</tr>
 
-        <tr>
-            <td><?= $no++; ?></td>
-            <td><?= htmlspecialchars($data['no_anggota']); ?></td>
-            <td><?= htmlspecialchars($data['nama_lengkap']); ?></td>
-            <td><?= htmlspecialchars($data['email']); ?></td>
-            <td><?= htmlspecialchars($data['no_hp']); ?></td>
-            <td><?= htmlspecialchars($data['jenis_anggota']); ?></td>
-            <td><?= htmlspecialchars($data['alamat']); ?></td>
+<?php
+$no = 1;
 
-            <td>
-                <a class="detail"
-                   href="detail_anggota.php?no_anggota=<?= urlencode($data['no_anggota']); ?>">
-                   Detail
-                </a>
+while ($data = mysqli_fetch_assoc($query)) {
+?>
 
-                <a class="hapus"
-                   href="hapus_anggota.php?no_anggota=<?= urlencode($data['no_anggota']); ?>"
-                   onclick="return confirm('Yakin ingin menghapus data ini?')">
-                   Hapus
-                </a>
-            </td>
-        </tr>
+<tr>
 
-        <?php
-            }
-        } else {
-        ?>
+    <td><?= $no++; ?></td>
 
-        <tr>
-            <td colspan="8">Belum ada data anggota.</td>
-        </tr>
+    <td><?= htmlspecialchars($data['no_anggota']); ?></td>
 
-        <?php } ?>
+    <td><?= htmlspecialchars($data['nama_lengkap']); ?></td>
 
-    </table>
+    <td><?= htmlspecialchars($data['email']); ?></td>
+
+    <td><?= htmlspecialchars($data['no_hp']); ?></td>
+
+    <td><?= htmlspecialchars($data['jenis_anggota']); ?></td>
+
+    <td><?= htmlspecialchars($data['alamat']); ?></td>
+
+    <td>
+
+        <a class="detail"
+           href="edit_anggota.php?id=<?= $data['id']; ?>">
+            Edit
+        </a>
+
+        <form action="hapus_anggota.php"
+              method="POST"
+              style="display:inline;">
+
+            <input type="hidden"
+                   name="id"
+                   value="<?= $data['id']; ?>">
+
+            <button type="submit"
+                    class="hapus"
+                    onclick="return confirm('Yakin ingin menghapus data ini?')">
+                Hapus
+            </button>
+
+        </form>
+
+    </td>
+
+</tr>
+
+<?php } ?>
+
+</table>
 
 </body>
 </html>
-
-<?php
-mysqli_close($koneksi);
-?>
